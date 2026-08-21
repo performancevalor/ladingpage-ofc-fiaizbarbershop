@@ -11,7 +11,7 @@ Landing page estática, mobile first e sem dependências externas de código. A 
 - Conversão por serviço: cada um dos 10 cards abre o widget oficial da Booksy com o serviço escolhido já pré-selecionado. O link do perfil permanece como fallback caso o navegador bloqueie o modal.
 - Suporte: existe apenas um botão de WhatsApp em toda a página, depois das perguntas frequentes. Ele usa o número `+55 11 95356-6780` e deixa claro que o agendamento deve ser feito online.
 - Curadoria de oferta: foram mantidos 10 serviços, combinando opções recorrentes de barbearia, combos de fácil decisão, upgrades premium e transformações de maior valor. A lista completa continua disponível na agenda.
-- Conceito visual: preto e marfim com vermelho da marca, detalhes inspirados no barber pole e fotografia real. O resultado preserva a personalidade popular da Fiaiz com uma composição editorial mais limpa.
+- Conceito visual: fundo preto, vermelho principal `#ff0000` e detalhes brancos, seguindo a identidade do site atual. A tipografia combina Barlow Condensed nos títulos e CTAs com Inter nos textos; o cabeçalho usa a logo centralizada, e a fotografia real mantém o caráter autêntico da Fiaiz.
 
 ## Fatos confirmados usados na página
 
