@@ -154,7 +154,7 @@ dgt = T["digao"]
 inicio = f'''
 <section class="hero" style="--foto:url(/MIDIA/interior-h-{T["interior-h"][-1][0]}.webp)"><div class="hero-fundo"></div><div class="fita" aria-hidden="true"><i></i></div>
 <div class="hero-digao">{img("digao", "Rodrigo Fiaiz, o Digão, fundador da Fiaiz Barbershop", "(min-width:900px) 560px, 480px", False, "fetchpriority=high")}</div>
-<div class="dentro hero-txt"><h1><span><i style="--n:0">Na mesma</i></span><span><i style="--n:1">porta desde</i></span><span><i style="--n:2"><b>{d.DESDE}</b></i></span></h1>
+<div class="dentro hero-txt"><h1><span><i style="--n:0">Na mesma</i></span> <span><i style="--n:1">porta desde</i></span> <span><i style="--n:2"><b>{d.DESDE}</b></i></span></h1>
 <p class="lead">O Digão começou numa garagem com uma cadeira. A barbearia cresceu, mudou de nome e continua no mesmo endereço, na região dos Pimentas.</p>
 <div class="acoes">{bt(None, de="hero")}<a class="bt bt-v bt-hist" href="#historia">Ver a história</a></div>
 <div class="notas"><a href="{e(d.GOOGLE_PERFIL)}" target="_blank" rel="noopener">{EST}{d.GOOGLE_NOTA} no Google, {d.GOOGLE_QTD} avaliações</a><a href="{e(d.BOOKSY)}" target="_blank" rel="noopener">{d.BOOKSY_NOTA} no Booksy, {d.BOOKSY_QTD} avaliações</a></div></div></section>
