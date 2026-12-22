@@ -18,8 +18,7 @@ As páginas `.html` são geradas. Edite os arquivos de `FONTE` e rode `python FO
 | Artigos do blog | `FONTE/artigos.py` |
 | Montagem das páginas e SEO | `FONTE/gerar.py` |
 | Aparência | `CSS/estilo.css` |
-| Menu, comparador, agenda, montagem do atendimento | `JS/site.js` |
-| Figuras interativas (fade, barba, pele, fio, retorno) | `JS/explicadores.js` |
+| Menu, galeria, agenda, montagem do atendimento, atalho do 99 | `JS/site.js` |
 
 Preços e notas foram conferidos em 21/12/2026. Eles não atualizam sozinhos: mudou no Booksy ou no Google, mude em `dados.py`.
 
@@ -32,4 +31,4 @@ As fotos de 2017 e da fachada atual foram restauradas e ampliadas a partir dos o
 Os botões abrem o widget do Booksy dentro do site, já no serviço escolhido. Sem JavaScript, o mesmo link abre a página oficial.
 
 ## Medição
-O Google Tag Manager carrega depois da primeira interação (ou 5 segundos) e não roda no localhost. Eventos: `agendar_click`, `agendar_servico`, `montou_atendimento`, `whatsapp`, `rota`, `google_perfil`, `google_avaliar`, `antes_depois`, `ver_transformacao`.
+O Google Tag Manager carrega depois da primeira interação (ou 5 segundos) e não roda no localhost. Eventos: `agendar_click`, `agendar_servico`, `montou_atendimento`, `whatsapp`, `rota`, `uber`, `app99`, `google_perfil`, `google_avaliar`.

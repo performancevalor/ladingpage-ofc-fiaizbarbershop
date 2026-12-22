@@ -59,33 +59,7 @@ const tocar = new IntersectionObserver((es) => es.forEach(({ target: v, isInters
   if (!v.src) v.src = v.dataset.src;
   v.play().catch(() => {});
 }), { rootMargin: '120px' });
-if (!calmo && !poupa) $$('video[data-src]:not([data-clique])').forEach((v) => tocar.observe(v));
-$$('.filme').forEach((b) => b.addEventListener('click', () => {
-  const v = $('video', b);
-  if (!v.src) { v.src = v.dataset.src; v.addEventListener('ended', () => b.classList.remove('toca')); }
-  v.hidden = false;
-  if (v.paused) { if (v.ended) v.currentTime = 0; v.play(); b.classList.add('toca'); evento('ver_transformacao'); } else { v.pause(); b.classList.remove('toca'); }
-}));
-
-/* ---------- antes e depois ---------- */
-$$('.ba').forEach((ba) => {
-  const faixa = $('input', ba), a1 = $('.a1', ba), a2 = $('.a2', ba);
-  const por = (n) => { n = Math.max(0, Math.min(100, n)); ba.style.setProperty('--p', n + '%'); a1.style.opacity = n < 28 ? 0 : 1; a2.style.opacity = n > 72 ? 0 : 1; faixa.value = n; };
-  let pega = false, mexeu = false;
-  const de = (e) => { const r = ba.getBoundingClientRect(); por((e.clientX - r.left) / r.width * 100); };
-  ba.addEventListener('pointerdown', (e) => { pega = mexeu = true; ba.setPointerCapture(e.pointerId); de(e); });
-  ba.addEventListener('pointermove', (e) => { if (pega) de(e); });
-  ['pointerup', 'pointercancel'].forEach((t) => ba.addEventListener(t, () => { if (pega) evento('antes_depois'); pega = false; }));
-  faixa.addEventListener('input', () => { mexeu = true; por(+faixa.value); });
-  por(50);
-  if (calmo) return;
-  new IntersectionObserver((es, io) => es.forEach((e) => {
-    if (!e.isIntersecting) return; io.disconnect();
-    const t0 = performance.now(), D1 = 2800;
-    const q = (t) => { if (mexeu) return; const k = Math.min(1, (t - t0) / D1), s = k * k * (3 - 2 * k); por(50 + Math.sin(s * Math.PI * 2) * 40); if (k < 1) requestAnimationFrame(q); };
-    requestAnimationFrame(q);
-  }), { threshold: .55 }).observe(ba);
-});
+if (!calmo && !poupa) $$('video[data-src]').forEach((v) => tocar.observe(v));
 
 /* ---------- a porta que sobe ---------- */
 const sobe = $('.sobe');
@@ -105,17 +79,41 @@ $$('[data-setas]').forEach((s) => {
   t.addEventListener('scroll', est, { passive: true }); est();
 });
 
-/* ---------- abas (serviços) e filtro (galeria) ---------- */
+/* ---------- abas (serviços) ---------- */
 $$('[role=tablist]').forEach((l) => {
   const bs = $$('[role=tab]', l);
   const abre = (b, foco) => { bs.forEach((x) => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; const pa = D.getElementById(x.getAttribute('aria-controls')); if (pa && !l.dataset.unico) pa.hidden = !on; }); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' }); if (foco) b.focus(); l.dispatchEvent(new CustomEvent('aba', { detail: b })); };
   bs.forEach((b) => b.addEventListener('click', () => abre(b)));
   l.addEventListener('keydown', (e) => { const i = bs.indexOf(D.activeElement), n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null; if (n !== null && i >= 0) { e.preventDefault(); abre(bs[(n + bs.length) % bs.length], true); } });
 });
-$$('.filtros').forEach((f) => f.addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return;
-  $$('button', f).forEach((x) => x.setAttribute('aria-pressed', x === b));
-  const m = $(f.dataset.alvo); $$('figure', m).forEach((x) => { x.hidden = b.dataset.f !== '*' && x.dataset.t !== b.dataset.f; }); m.scrollTo({ left: 0 });
+
+/* ---------- galeria: toque amplia a foto ---------- */
+const gal = $$('[data-foto]');
+if (gal.length && window.HTMLDialogElement) {
+  let v, f, n = 0;
+  const poe = (k) => { n = (k + gal.length) % gal.length; const o = $('img', gal[n]); f.src = o.srcset.split(', ').at(-1).split(' ')[0]; f.alt = o.alt; $('.visor-n', v).textContent = `${n + 1} de ${gal.length}`; };
+  const abre = (k) => {
+    if (!v) {
+      v = D.createElement('dialog'); v.className = 'visor'; v.setAttribute('aria-label', 'Fotos da barbearia');
+      v.innerHTML = '<img width="760" height="950" alt=""><div class="visor-pe"><button type="button" data-v="-1">Anterior</button><span class="visor-n" aria-live="polite"></span><button type="button" data-v="1">Próxima</button></div><button type="button" class="visor-x" aria-label="Fechar">×</button>';
+      D.body.append(v); f = $('img', v);
+      v.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b?.dataset.v) poe(n + +b.dataset.v); else if (b || e.target === v) v.close(); });
+      v.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') poe(n + 1); if (e.key === 'ArrowLeft') poe(n - 1); });
+      v.addEventListener('close', () => { R.style.overflow = ''; gal[n].focus({ preventScroll: true }); });
+      let x0 = 0; f.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      f.addEventListener('touchend', (e) => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45) poe(n + (d < 0 ? 1 : -1)); });
+    }
+    poe(k); R.style.overflow = 'hidden'; v.showModal();
+  };
+  gal.forEach((b, k) => b.addEventListener('click', () => abre(k)));
+}
+
+/* ---------- 99: copia o endereço e abre o aplicativo ---------- */
+$$('[data-99]').forEach((a) => a.addEventListener('click', () => {
+  const av = $('[data-aviso-99]');
+  navigator.clipboard?.writeText(a.dataset['99']).then(() => { if (av) av.textContent = 'Endereço copiado. No 99, cole no campo de destino.'; }).catch(() => {});
+  const loja = encodeURIComponent('https://play.google.com/store/apps/details?id=com.taxis99');
+  if (/Android/i.test(navigator.userAgent)) a.href = `intent://#Intent;scheme=taxis99;package=com.taxis99;S.browser_fallback_url=${loja};end`;
 }));
 
 /* ---------- agenda do Booksy dentro do site ---------- */
@@ -181,10 +179,9 @@ if (cx) {
   p1(false);
 }
 
-/* ---------- mapa e explicadores: só quando chegam perto ---------- */
+/* ---------- mapa: só quando chega perto ---------- */
 const perto = (e, f, m = '500px') => e && new IntersectionObserver((es, io) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); f(); } }, { rootMargin: m }).observe(e);
 const mp = $('[data-mapa]'); perto(mp, () => { const i = D.createElement('iframe'); i.src = mp.dataset.mapa; i.title = 'Mapa com a localização da Fiaiz Barbershop'; i.loading = 'lazy'; i.referrerPolicy = 'no-referrer-when-downgrade'; mp.prepend(i); });
-perto($('[data-exp]'), () => { const s = D.createElement('script'); s.src = '/JS/explicadores.js?v=' + cfg.v; D.head.append(s); }, '700px');
 
 /* ---------- Google Tag Manager depois da página pronta ---------- */
 let gtm = false; const tag = () => { if (gtm || !cfg.gtm) return; gtm = true; evento('gtm.js', { 'gtm.start': Date.now() }); const s = D.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + cfg.gtm; D.head.append(s); };

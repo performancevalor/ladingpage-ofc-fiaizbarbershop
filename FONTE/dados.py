@@ -26,7 +26,8 @@ GOOGLE_PLACE = "ChIJB8VANGdizpQR-0SdtiP75fE"
 GOOGLE_PERFIL = f"https://www.google.com/maps?cid={GOOGLE_CID}"
 GOOGLE_AVALIAR = f"https://search.google.com/local/writereview?placeid={GOOGLE_PLACE}"
 ROTA_GOOGLE = f"https://www.google.com/maps/dir/?api=1&destination=Fiaiz+Barbershop+Avenida+do+Contorno+416+Guarulhos&destination_place_id={GOOGLE_PLACE}"
-ROTA_WAZE = f"https://waze.com/ul?ll={GEO[0]},{GEO[1]}&navigate=yes"
+UBER = f"https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]={GEO[0]}&dropoff[longitude]={GEO[1]}&dropoff[nickname]=Fiaiz%20Barbershop&dropoff[formatted_address]=Avenida%20do%20Contorno%2C%20416%2C%20Guarulhos"
+APP_99 = "https://apps.apple.com/br/app/99-corridas-food-pay/id553663691"  # no Android o site abre o aplicativo direto (JS/site.js)
 MAPA = "https://maps.google.com/maps?q=Fiaiz%20Barbershop%2C%20Avenida%20do%20Contorno%2C%20416%2C%20Guarulhos&z=16&output=embed&hl=pt-BR"
 
 # Booksy (conferido em 21/12/2026)
