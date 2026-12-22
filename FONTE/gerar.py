@@ -64,6 +64,7 @@ def placa():
 
 
 def faq(itens):
+    itens = [(q, r.replace("pelo WhatsApp", zap("pelo WhatsApp", cls="liga-txt"))) for q, r in itens]
     return '<div class="faq">' + "".join(f"<details><summary>{q}</summary><div>{r}</div></details>" for q, r in itens) + "</div>"
 
 
@@ -78,13 +79,11 @@ def horas():
 def mapa():
     return f'''<div class="onde"><div class="mapa" data-mapa="{e(d.MAPA)}"><div class="mapa-cartao"><img src="/MIDIA/logo-136.webp" width="136" height="136" alt="" loading="lazy"><div><b>{d.NOME}</b><span>{d.RUA}, {d.BAIRRO}</span><span>{d.GOOGLE_NOTA} no Google, {d.GOOGLE_QTD} avaliações</span></div></div></div>
 <div class="ficha"><h3>{d.RUA}</h3><address>{d.BAIRRO}, {d.CIDADE}/SP, {d.CEP}<br>{d.REFERENCIA[0].upper() + d.REFERENCIA[1:]}</address><p class="agora" data-estado></p>{horas()}
-<ul class="tem">{"".join(f"<li>{c}</li>" for c in d.COMODIDADES)}</ul>
 <div class="acoes ir"><a class="bt" href="{e(d.ROTA_GOOGLE)}" target="_blank" rel="noopener" data-ev="rota">Rota no Google Maps</a><a class="bt bt-v" href="{e(d.UBER)}" target="_blank" rel="noopener" data-ev="uber">Ir de Uber</a><a class="bt bt-v" href="{e(d.APP_99)}" target="_blank" rel="noopener" data-ev="app99" data-99="{d.RUA}, {d.BAIRRO}, {d.CIDADE}">Ir de 99</a></div><p class="aviso" role="status" data-aviso-99></p></div></div>'''
 
 
-NAV = [("/#digao", "O Digão"), ("/#trabalhos", "Trabalhos"), ("/historia", "História"), ("/servicos", "Serviços"), ("/blog", "Cuidados"), ("/#localizacao", "Como chegar")]
-CFG = {"v": V, "gtm": d.GTM, "whats": d.WHATS, "perfil": d.BOOKSY, "booksy": d.BOOKSY_ID, "horarios": [d.HORARIOS[i] for i in range(7)],
-       "servicos": {s[0]: [s[1], s[2], d.duracao(s[3])] + ([separado(s[0])] if separado(s[0]) else []) for c in d.SERVICOS.values() for s in c[2]}}
+NAV = [("/#digao", "O Digão"), ("/historia", "História"), ("/#trabalhos", "Trabalhos"), ("/servicos", "Serviços"), ("/blog", "Cuidados"), ("/#localizacao", "Como chegar")]
+CFG = {"v": V, "gtm": d.GTM, "booksy": d.BOOKSY_ID, "horarios": [d.HORARIOS[i] for i in range(7)]}
 
 SEM = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 NEGOCIO = {"@type": "HairSalon", "@id": d.SITE + "/#negocio", "name": d.NOME, "alternateName": "Digão Cortes", "url": d.SITE + "/", "telephone": "+55" + d.WHATS[2:], "image": d.SITE + "/MIDIA/capa-link.jpg", "logo": d.SITE + "/MIDIA/icone-512.png", "priceRange": "R$ 10 a R$ 200", "foundingDate": str(d.DESDE), "currenciesAccepted": "BRL",
@@ -119,8 +118,7 @@ def pagina(arq, titulo, desc, corpo, ld=(), interna=True, pre="", barra=(None, "
 <header class="topo"><div class="dentro"><button class="hamb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i></button><a class="marca" href="/" aria-label="{d.NOME}, página inicial"><img src="/MIDIA/logo-136.webp" width="136" height="136" alt="{d.NOME}"></a><nav class="nav" aria-label="Principal">{nav}</nav><span class="estado" data-estado></span>{bt(None, "Agendar", de="topo")}<a class="rota-topo" href="{e(d.ROTA_GOOGLE)}" target="_blank" rel="noopener" aria-label="Rota até a barbearia" data-ev="rota">{I_PIN}</a></div></header>
 <div class="veu"></div><div class="lateral" id="menu" role="dialog" aria-modal="true" aria-label="Menu"><button class="fecha" type="button" aria-label="Fechar menu">×</button><nav>{"".join(f'<a href="{u}">{n}</a>' for u, n in [("/", "Início"), *NAV])}</nav>{bt(None, de="menu")}<p>{d.RUA}<br>{d.BAIRRO}, {d.CIDADE}</p><p class="agora" data-estado></p></div>
 <main id="conteudo">{corpo}</main>
-<footer class="rodape"><div class="dentro"><div class="rod-g"><div><img src="/MIDIA/logo-272.webp" width="272" height="272" alt="{d.NOME}" loading="lazy" style="width:136px"></div>
-<div><h2>{d.NOME}</h2><address>{d.RUA}<br>{d.BAIRRO}, {d.CIDADE}/SP, {d.CEP}<br><a href="tel:+{d.WHATS}">{d.TELEFONE}</a><br><a href="{d.INSTAGRAM}" target="_blank" rel="noopener">@fiaiz.barbershop</a></address></div>
+<footer class="rodape"><div class="dentro"><div class="rod-g"><div><h2>{d.NOME}</h2><address>{d.RUA}<br>{d.BAIRRO}, {d.CIDADE}/SP, {d.CEP}<br><a href="tel:+{d.WHATS}">{d.TELEFONE}</a><br><a href="{d.INSTAGRAM}" target="_blank" rel="noopener">@fiaiz.barbershop</a></address></div>
 <div><h2>Serviços</h2><ul>{"".join(f'<li><a href="/{p["slug"]}">{p["nome"]}</a></li>' for p in PAGINAS)}</ul></div>
 <div><h2>Barbearia</h2><ul><li><a href="/historia">Nossa história</a></li><li><a href="/servicos">Tabela de serviços</a></li><li><a href="/blog">Cuidados masculinos</a></li><li><a href="{e(d.GOOGLE_PERFIL)}" target="_blank" rel="noopener">Perfil no Google</a></li><li><a href="/privacidade">Privacidade</a></li></ul></div></div>
 <div class="rod-fim"><span>{d.NOME}, desde {d.DESDE}</span><span>© {d.ANO}</span></div></div></footer>
@@ -141,7 +139,7 @@ def card(a, sizes="(min-width:1000px) 380px, 78vw"):
 
 tempo = lambda a: max(2, round(len(re.sub("<.*?>", " ", a["corpo"]).split()) / 130))
 art = lambda s: next(a for a in ARTIGOS if a["slug"] == s)
-fecho = f'''<section class="fecho" data-sem-barra><picture><source media="(max-width:700px)" srcset="/MIDIA/rua-v-{T["rua-v"][0][0]}.webp"><img src="/MIDIA/rua-h-{T["rua-h"][-1][0]}.webp" width="{T["rua-h"][-1][0]}" height="{T["rua-h"][-1][1]}" alt="Fachada da Fiaiz Barbershop na Avenida do Contorno" loading="lazy" decoding="async"></picture><div class="dentro r"><h2>A próxima cadeira pode ser a sua</h2><p class="lead" style="color:#e6e6e6">Escolha o serviço, o dia e a hora. O preço aparece antes de confirmar.</p><div class="acoes">{bt(None, de="fecho")}{zap("Falar no WhatsApp")}</div></div></section>'''
+fecho = f'''<section class="fecho"><picture><source media="(max-width:700px)" srcset="/MIDIA/rua-v-{T["rua-v"][0][0]}.webp"><img src="/MIDIA/rua-h-{T["rua-h"][-1][0]}.webp" width="{T["rua-h"][-1][0]}" height="{T["rua-h"][-1][1]}" alt="Fachada da Fiaiz Barbershop na Avenida do Contorno" loading="lazy" decoding="async"></picture><div class="dentro r"><h2>A próxima cadeira pode ser a sua</h2><p class="lead" style="color:#e6e6e6">Esperamos você na {d.RUA}, no {d.BAIRRO}.</p></div></section>'''
 
 def ronda(copia=False):
     larg = lambda n: "(min-width:900px) 620px, 440px" if n == "v1" else "(min-width:900px) 340px, 240px"
@@ -165,30 +163,28 @@ inicio = f'''
 <div class="faixa" aria-hidden="true"></div>
 
 <!-- 1. a barbearia -->
-<section class="ronda" id="barbearia"><div class="dentro ronda-topo"><div><h2>Conheça a Fiaiz</h2><p class="lead">Barbearia de bairro no Jardim Normandia, na região dos Pimentas. Desde {d.DESDE} cuidando de cabelo, barba e pele.</p></div><button class="ronda-bt" type="button" aria-label="Pausar as fotos"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8 5v14M16 5v14"/><path class="to" d="M8 5l11 7-11 7z"/></svg></button></div><div class="ronda-janela"><div class="ronda-fita">{ronda()}{ronda(True)}</div></div><div class="dentro"><dl class="numeros r">{"".join(f"<div><dt>{t}</dt><dd>{n}</dd></div>" for n, t in NUMEROS)}</dl></div></section>
+<section class="ronda" id="barbearia"><div class="dentro ronda-topo"><div><h2>Conheça a Fiaiz</h2><p class="lead">Barbearia de bairro no Jardim Normandia, na região dos Pimentas. Desde {d.DESDE} cuidando de cabelo, barba e pele.</p></div></div><div class="ronda-janela" tabindex="0" role="group" aria-label="Fotos da barbearia, arraste para os lados"><div class="ronda-fita">{ronda()}{ronda(True)}</div></div><div class="dentro"><dl class="numeros r">{"".join(f"<div><dt>{t}</dt><dd>{n}</dd></div>" for n, t in NUMEROS)}</dl></div></section>
 <!-- 2. quem é o dono -->
-<section class="sec cal" id="digao"><div class="dentro"><div class="dono"><figure class="r dono-foto">{img("digao-frente", "Digão de preto, com as mãos no bolso, na frente da Fiaiz Barbershop", "(min-width:900px) 560px, 92vw")}</figure><div class="r"><h2>Quem é o Digão</h2><p class="lead">{d.DONO} abriu a barbearia em {d.DESDE} e continua atendendo na cadeira, do mesmo jeito: antes da máquina, vem a conversa.</p><p class="lead">Como você usa o cabelo, quanto tempo tem de manhã, o que não gostou no último corte. O resultado começa nessas respostas.</p><blockquote>Ouvir primeiro <em>cortar depois</em></blockquote><div class="acoes">{bt(2941760, "Agendar meu corte")}</div></div></div>
-<div class="dono-fotos r">{"".join(f'<figure>{img(n, a, "(min-width:900px) 290px, 45vw")}</figure>' for n, a in (("digao-corte", "Digão cortando o cabelo de um cliente"), ("digao-maquina", "Digão fazendo a barba de um cliente"), ("digao-pente", "Digão conferindo o corte de um cliente"), ("digao-barba", "Digão alinhando a barba de um cliente deitado")))}</div></div></section>
-<!-- 3. o trabalho -->
-<section class="sec" id="trabalhos"><div class="dentro"><div class="cab r"><h2>Feito na nossa cadeira</h2><p class="lead">É aqui que a conversa vira corte. Clientes de verdade, fotografados no salão.</p></div><div class="galeria">{"".join(f'<button type="button" data-foto="{i}" aria-label="Ampliar foto: {a.lower()}">{img(n, a, "(min-width:900px) 300px, 46vw")}</button>' for i, (n, a) in enumerate(GALERIA))}</div></div></section>
-<!-- 4. por que confiar -->
-<section class="sec cal" id="diferenciais"><div class="dentro"><div class="cab r"><h2>Por que quem vem uma vez volta</h2></div><div class="dif">{"".join(f'<article class="r"><figure>{img(n, a, "(min-width:1000px) 280px, 44vw")}</figure><h3>{t}</h3><p>{x}</p></article>' for n, a, t, x in DIFERENCIAIS)}</div></div></section>
-<!-- 5. quem já é cliente -->
-<section class="sec graf" id="avaliacoes"><div class="dentro"><div class="nota r"><div class="nota-g">{d.GOOGLE_NOTA}</div><div class="nota-lado">{EST}<h2 style="font-size:clamp(28px,4.500vw,50px)">{total} avaliações públicas</h2><p>Quem volta também escreve. São {d.GOOGLE_QTD} no Google e {d.BOOKSY_QTD} no Booksy, as duas com nota 5,0. Conferido em dezembro de 2026.</p><div class="acoes" style="margin-top:4px"><a class="bt bt-b" href="{e(d.GOOGLE_PERFIL)}" target="_blank" rel="noopener" data-ev="google_perfil">Ler no Google</a><a class="bt bt-v" href="{e(d.GOOGLE_AVALIAR)}" target="_blank" rel="noopener" data-ev="google_avaliar">Deixar a minha</a></div></div></div></div>
-<div class="vozes" id="vozes" tabindex="0" role="region" aria-label="O que os clientes escreveram">{vozes}</div><div class="dentro">{setas("#vozes", "Avaliação")}</div></section>
-<!-- 6. antes e depois -->
+<section class="sec cal" id="digao"><div class="dentro"><div class="dono"><figure class="r dono-foto">{img("digao-frente", "Digão de preto, com as mãos no bolso, na frente da Fiaiz Barbershop", "(min-width:900px) 560px, 92vw")}</figure><div class="r"><h2>Quem é o Digão</h2><p class="lead">{d.DONO} abriu a barbearia em {d.DESDE} e continua atendendo na cadeira, do mesmo jeito: antes da máquina, vem a conversa.</p><p class="lead">Como você usa o cabelo, quanto tempo tem de manhã, o que não gostou no último corte. O resultado começa nessas respostas.</p><blockquote>Ouvir primeiro <em>cortar depois</em></blockquote><div class="acoes">{bt(2941760, "Agendar meu corte")}</div></div></div></div></section>
+<!-- 3. a porta e o antes e depois -->
 <div class="faixa" aria-hidden="true"></div>
 <section class="sobe" id="historia" aria-label="As fachadas da barbearia"><div class="sobe-palco"><div class="sobe-txt"><div class="t1"><h2>Esta foi a porta por anos</h2><p>A caveira pintada no aço avisava o bairro que aqui tem barbeiro.</p></div><div class="t2"><h2>A fachada mudou e a mão é a mesma</h2><p>Da garagem de 2017 à vitrine de hoje.</p></div></div><div class="predio">{img("porta-foto", "Antiga porta de aço da barbearia, com uma caveira de barbeiro grafitada", "(min-width:900px) 60vh, 100vw")}<div class="janela">{video("porta")}</div><div class="vao"><div class="chapa">{img("porta-foto", "", "(min-width:900px) 60vh, 120vw")}</div></div></div></div></section>
 <div class="faixa" aria-hidden="true"></div>
 <section class="sec cal"><div class="dentro"><div class="cab r"><h2>Antes e depois da barbearia</h2><p class="lead">De {d.DESDE} a {d.ANO}, o endereço é o mesmo. O resto mudou.</p></div>{antes_depois()}<p style="margin-top:30px"><a class="liga" href="/historia">Conhecer a história completa</a></p></div></section>
-<!-- 7. agenda, serviços e preços -->
-<section class="sec monte" id="agendar" data-sem-barra><div class="dentro"><div class="cab r"><h2>Monte seu atendimento</h2><p class="lead">Agora é a sua vez. Dois toques e você sabe o preço, o tempo e já cai na agenda certa.</p></div><div class="monte-cx" id="monte-cx" aria-live="polite"><noscript><p>{bt()}</p></noscript></div></div></section>
-<section class="sec" id="servicos"><div class="dentro"><div class="cab r"><h2>Serviços e preços</h2><p class="lead">Prefere ver a tabela inteira? Escolha o serviço e a agenda abre direto nele, com os horários livres.</p></div>{placa()}<p style="margin-top:24px"><a class="liga" href="/servicos">Entender cada serviço</a></p></div></section>
+<!-- 4. o trabalho -->
+<section class="sec" id="trabalhos"><div class="dentro"><div class="cab r"><h2>Feito na nossa cadeira</h2><p class="lead">E é aqui que a história continua todo dia. Clientes de verdade, fotografados no salão.</p></div><div class="galeria">{"".join(f'<button type="button" data-foto="{i}" aria-label="Ampliar foto: {a.lower()}">{img(n, a, "(min-width:900px) 300px, 46vw")}</button>' for i, (n, a) in enumerate(GALERIA))}</div></div></section>
+<!-- 5. por que confiar -->
+<section class="sec cal" id="diferenciais"><div class="dentro"><div class="cab r"><h2>Por que quem vem uma vez volta</h2></div><div class="dif">{"".join(f'<article class="r"><h3>{t}</h3><p>{x}</p></article>' for t, x in DIFERENCIAIS)}</div></div></section>
+<!-- 6. serviços e preços -->
+<section class="sec" id="servicos"><div class="dentro"><div class="cab r"><h2>Serviços e preços</h2><p class="lead">Escolha o serviço e a agenda abre direto nele, com os horários livres.</p></div>{placa()}<p style="margin-top:24px"><a class="liga" href="/servicos">Entender cada serviço</a></p></div></section>
 <section class="sec cal"><div class="dentro"><div class="cab r"><h2>Antes de marcar</h2></div>{faq(FAQ)}</div></section>
-<!-- 8. depois do corte -->
+<!-- 7. depois do corte -->
 <section class="sec graf"><div class="dentro"><div class="cab r"><h2>Cuidados entre um corte e outro</h2><p class="lead">Cabelo, barba e pele: o que fazer em casa para o resultado durar.</p></div><div class="posts casa quatro">{"".join(card(art(s)) for s in ("como-lavar-o-cabelo-masculino", "como-cuidar-da-barba-em-casa", "rotina-de-pele-masculina", "cuidados-depois-das-luzes-e-da-tinta"))}</div><p style="margin-top:26px"><a class="liga" href="/blog">Ver todos os cuidados</a></p></div></section>
-<!-- 9. bairro e endereço -->
+<!-- 8. o bairro e quem já é cliente -->
 <section class="sec cal bairro"><div class="dentro bairro-g"><div class="r"><h2>O bairro já sabe o caminho</h2><p class="lead">Nas avaliações, tem cliente contando que já vem há anos. Se você mora no Jardim Normandia, no Nova Cidade ou em qualquer canto dos Pimentas, está perto.</p><p><a class="liga" style="margin-top:14px" href="/barbearia-nos-pimentas">Barbearia nos Pimentas: como escolher</a></p></div><div class="bairro-v r">{video("bairro")}</div></div></section>
+<section class="sec graf" id="avaliacoes"><div class="dentro"><div class="nota r"><div class="nota-g">{d.GOOGLE_NOTA}</div><div class="nota-lado">{EST}<h2 style="font-size:clamp(28px,4.500vw,50px)">{total} avaliações públicas</h2><p>Quem volta também escreve. São {d.GOOGLE_QTD} no Google e {d.BOOKSY_QTD} no Booksy, as duas com nota 5,0. Conferido em dezembro de 2026.</p><div class="acoes" style="margin-top:4px"><a class="bt bt-b" href="{e(d.GOOGLE_PERFIL)}" target="_blank" rel="noopener" data-ev="google_perfil">Ler no Google</a><a class="bt bt-v" href="{e(d.GOOGLE_AVALIAR)}" target="_blank" rel="noopener" data-ev="google_avaliar">Deixar a minha</a></div></div></div></div>
+<div class="vozes" id="vozes" tabindex="0" role="region" aria-label="O que os clientes escreveram">{vozes}</div><div class="dentro">{setas("#vozes", "Avaliação")}</div></section>
+<!-- 9. endereço -->
 <section class="sec" id="localizacao"><div class="dentro"><div class="cab r"><h2>Como chegar</h2></div>{mapa()}</div></section>
 {fecho}'''
 pre = f'<link rel="preload" as="image" href="/MIDIA/digao-{dgt[0][0]}.webp" imagesrcset="{", ".join(f"/MIDIA/digao-{a}.webp {a}w" for a, _ in dgt)}" imagesizes="(min-width:900px) 560px, 480px" fetchpriority="high">'
