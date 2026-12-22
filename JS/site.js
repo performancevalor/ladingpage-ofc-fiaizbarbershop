@@ -147,13 +147,15 @@ if (gal.length && window.HTMLDialogElement) {
   gal.forEach((b, k) => b.addEventListener('click', () => abre(k)));
 }
 
-/* ---------- 99: copia o endereço e abre o aplicativo ---------- */
-$$('[data-99]').forEach((a) => a.addEventListener('click', () => {
-  const av = $('[data-aviso-99]');
-  navigator.clipboard?.writeText(a.dataset['99']).then(() => { if (av) av.textContent = 'Endereço copiado. No 99, cole no campo de destino.'; }).catch(() => {});
-  const loja = encodeURIComponent('https://play.google.com/store/apps/details?id=com.taxis99');
-  if (/Android/i.test(navigator.userAgent)) a.href = `intent://#Intent;scheme=taxis99;package=com.taxis99;S.browser_fallback_url=${loja};end`;
-}));
+/* ---------- Uber e 99: no celular abre o aplicativo direto, com a barbearia como destino ---------- */
+const android = /Android/i.test(navigator.userAgent);
+const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+if (android || ios) $$('a[data-android]').forEach((a) => {
+  // na mesma aba: em aba nova o celular abre uma página no meio do caminho
+  a.removeAttribute('target');
+  const link = android ? a.dataset.android : a.dataset.ios;
+  if (link) a.href = link;
+});
 
 /* ---------- agenda do Booksy dentro do site ---------- */
 const W = 'https://booksy.com/widget-2024/index.html', OW = new URL(W).origin;

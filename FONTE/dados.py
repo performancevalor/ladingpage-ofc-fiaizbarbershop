@@ -26,8 +26,21 @@ GOOGLE_PLACE = "ChIJB8VANGdizpQR-0SdtiP75fE"
 GOOGLE_PERFIL = f"https://www.google.com/maps?cid={GOOGLE_CID}"
 GOOGLE_AVALIAR = f"https://search.google.com/local/writereview?placeid={GOOGLE_PLACE}"
 ROTA_GOOGLE = f"https://www.google.com/maps/dir/?api=1&destination=Fiaiz+Barbershop+Avenida+do+Contorno+416+Guarulhos&destination_place_id={GOOGLE_PLACE}"
-UBER = f"https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]={GEO[0]}&dropoff[longitude]={GEO[1]}&dropoff[nickname]=Fiaiz%20Barbershop&dropoff[formatted_address]=Avenida%20do%20Contorno%2C%20416%2C%20Guarulhos"
-APP_99 = "https://apps.apple.com/br/app/99-corridas-food-pay/id553663691"  # no Android o site abre o aplicativo direto (JS/site.js)
+# Uber e 99: a barbearia já vai como destino; o aplicativo usa o local da pessoa como partida e mostra o valor
+_DEST_UBER = f"action=setPickup&pickup=my_location&dropoff[latitude]={GEO[0]}&dropoff[longitude]={GEO[1]}&dropoff[nickname]=Fiaiz%20Barbershop&dropoff[formatted_address]=Avenida%20do%20Contorno%2C%20416%2C%20Guarulhos"
+_DEST_99 = f"dropoff_latitude={GEO[0]}&dropoff_longitude={GEO[1]}&dropoff_title=Fiaiz%20Barbershop&deep_link_product_id=316&client_id=MAP_123"
+UBER = f"https://m.uber.com/ul/?{_DEST_UBER}"
+APP_99 = "https://apps.apple.com/br/app/99-corridas-food-pay/id553663691"  # só no computador
+APP_99_IOS = f"taxis99://call?{_DEST_99}"
+
+
+def _android(caminho, esquema, pacote, reserva):
+    from urllib.parse import quote
+    return f"intent://{caminho}#Intent;scheme={esquema};package={pacote};S.browser_fallback_url={quote(reserva, safe='')};end"
+
+
+UBER_ANDROID = _android(f"?{_DEST_UBER}", "uber", "com.ubercab", UBER)
+APP_99_ANDROID = _android(f"call?{_DEST_99}", "taxis99", "com.taxis99", "https://play.google.com/store/apps/details?id=com.taxis99")
 MAPA = "https://maps.google.com/maps?q=Fiaiz%20Barbershop%2C%20Avenida%20do%20Contorno%2C%20416%2C%20Guarulhos&z=16&output=embed&hl=pt-BR"
 
 # Booksy (conferido em 21/12/2026)

@@ -18,7 +18,7 @@ As páginas `.html` são geradas. Edite os arquivos de `FONTE` e rode `python FO
 | Artigos do blog | `FONTE/artigos.py` |
 | Montagem das páginas e SEO | `FONTE/gerar.py` |
 | Aparência | `CSS/estilo.css` |
-| Menu, galeria, agenda, atalho do 99 | `JS/site.js` |
+| Menu, galeria, agenda, atalhos do Uber e do 99 | `JS/site.js` |
 
 Preços e notas foram conferidos em 21/12/2026. Eles não atualizam sozinhos: mudou no Booksy ou no Google, mude em `dados.py`.
 
