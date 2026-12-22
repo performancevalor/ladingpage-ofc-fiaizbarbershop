@@ -14,17 +14,18 @@ FASES = [  # (rótulo, título, texto curto da home, texto da página de histór
 COMPARA = [("Porta de aço de garagem", "Fachada de vidro"), ("Uma cadeira lilás", "Fileira de cadeiras de couro"), ("Espera na poltrona", "Hora marcada pelo celular"), ("Tabela escrita à mão", "Preço e duração na agenda"), ("Mesmo endereço", "Mesmo endereço")]
 
 # Galeria: um cliente diferente por foto, sem nome de serviço
-GALERIA = [(f"c{i:02d}", a) for i, a in enumerate((
-    "Cliente de perfil com o cabelo penteado para trás", "Cliente deitado na cadeira com a barba cheia finalizada", "Cliente de costas com o topo cacheado",
-    "Cabelo penteado com o pente fino", "Barba preta com contorno marcado", "Cabelo claro visto de costas",
-    "Cliente de perfil com as laterais em degradê", "Acabamento da nuca sendo feito na máquina", "Cabelo liso visto de costas",
-    "Barba curta alinhada", "Cabelo ondulado mais comprido", "Finalização com secador"), 1)]
+GALERIA = [
+    ("c01", "Cliente de perfil com o cabelo penteado para trás"), ("c02", "Cliente deitado na cadeira com a barba cheia finalizada"),
+    ("c04", "Cabelo penteado com o pente fino"), ("c06", "Cabelo claro visto de costas"),
+    ("c05", "Barba preta com contorno marcado"), ("c07", "Cliente de perfil com as laterais em degradê"),
+    ("c11", "Cabelo ondulado mais comprido"), ("c12", "Finalização com secador"),
+]
 
-DIFERENCIAIS = [  # (imagem, alt, título, texto)
-    ("digao-placa", "Digão escrevendo o nome do cliente na plaquinha de boas-vindas", "Seu nome na plaquinha", "O atendimento começa pelo seu nome, escrito à mão na plaquinha de boas-vindas da bancada."),
-    ("digao-toalha", "Digão atendendo um cliente com toalha quente no rosto", "Barba com toalha quente", "Cadeira deitada, toalha, navalha, massagem e balm. A barboterapia tem 40 minutos só para ela."),
-    ("interior-v", "Interior da Fiaiz com as cadeiras de couro e a luz no teto", "Espaço para ficar à vontade", "Cadeiras de couro, Wi-Fi, estacionamento e acesso para PCD. O pet também pode vir."),
-    ("prateleira", "Prateleira de produtos da Fiaiz com pomadas e cosméticos", "O cuidado continua em casa", "Pomada, cera e shampoo na prateleira, com orientação para usar do jeito certo no seu cabelo."),
+DIFERENCIAIS = [  # (título, texto)
+    ("Seu nome na plaquinha", "O atendimento começa pelo seu nome, escrito à mão na plaquinha de boas-vindas da bancada."),
+    ("Barba com toalha quente", "Cadeira deitada, toalha, navalha, massagem e balm. A barboterapia tem 40 minutos só para ela."),
+    ("Hora marcada de verdade", "Você escolhe o dia e a hora pelo celular e já vê o preço e a duração antes de confirmar."),
+    ("O cuidado continua em casa", "Pomada, cera e shampoo na prateleira, com orientação para usar do jeito certo no seu cabelo."),
 ]
 
 FAQ = [
@@ -32,8 +33,8 @@ FAQ = [
     ("Consigo cortar com o Digão?", "Procure o nome dele na agenda ao escolher o horário. Se não aparecer no dia que você quer, tente outra data ou pergunte pelo WhatsApp."),
     ("Quanto custa o corte?", "O corte custa R$ 45 e leva cerca de 40 minutos. Com barboterapia, os dois saem por R$ 75. A tabela completa está na página de serviços, e o valor que vale é o que aparece na agenda na hora de marcar."),
     ("A barbearia abre no domingo?", "Abre, das 8h às 12h. De terça a sexta o horário é das 9h às 19h, e no sábado, das 8h às 19h. Segunda fica fechada."),
-    ("Tem onde parar o carro?", "Tem estacionamento. O endereço é Avenida do Contorno, 416, no Jardim Normandia, perto da sede do Nova Cidade."),
-    ("Aceita cartão?", "Aceita cartão de crédito. O espaço também tem Wi-Fi, acesso para PCD e recebe pets."),
+    ("Posso levar meu pet?", "Pode. Pets são bem-vindos na Fiaiz."),
+    ("Aceita cartão?", "Aceita cartão de crédito."),
 ]
 
 PAGINAS = [  # páginas de serviço
@@ -112,10 +113,8 @@ ETAPAS = {
 RONDA = [
     ("v1", "Fachada preta da Fiaiz Barbershop vista da rua"),
     ("v2", "Corredor da barbearia com as cadeiras de couro preto"),
-    ("v3", "Letra F iluminada na parede de madeira"),
     ("v4", "Vitrine com a faixa de barbeiro e o salão ao fundo"),
     ("v5", "Salão com teto iluminado, espelhos e bancadas"),
     ("v6", "Canto do café e da água"),
     ("v7", "Bancada com as ferramentas de trabalho"),
-    ("v8", "Placa e toldo da entrada"),
 ]

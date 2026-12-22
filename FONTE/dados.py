@@ -39,7 +39,6 @@ BOOKSY_NOTA, BOOKSY_QTD = "5,0", 134
 HORARIOS = {0: (8, 12), 1: None, 2: (9, 19), 3: (9, 19), 4: (9, 19), 5: (9, 19), 6: (8, 19)}
 DIAS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"]
 
-COMODIDADES = ["Estacionamento", "Wi-Fi", "Cartão de crédito", "Acessível para PCD", "Pets são bem-vindos", "Programa de fidelidade"]
 
 # (id do serviço no Booksy, nome, preço em reais, duração em minutos, descrição curta)
 SERVICOS = {

@@ -77,15 +77,36 @@ if (sobe && !calmo) {
   addEventListener('scroll', () => { if (na && !ped) ped = requestAnimationFrame(q); }, { passive: true }); q();
 } else sobe?.classList.add('abriu');
 
-/* ---------- fotos passando abaixo da capa ---------- */
+/* ---------- fotos passando abaixo da capa: andam sozinhas, dá para puxar e seguem ao soltar ---------- */
 const ronda = $('.ronda');
 if (ronda) {
-  const b = $('.ronda-bt', ronda);
-  b.onclick = () => b.setAttribute('aria-label', ronda.classList.toggle('parada') ? 'Continuar as fotos' : 'Pausar as fotos');
+  const jan = $('.ronda-janela', ronda), fita = $('.ronda-fita', ronda), ul = $('ul', fita);
   // as fotos só baixam depois da capa pronta
   const baixa = () => $$('img', ronda).forEach((i) => { i.srcset = i.dataset.srcset; i.src = i.dataset.src; });
   D.readyState === 'complete' ? baixa() : addEventListener('load', baixa, { once: true });
-  new IntersectionObserver(([e]) => ronda.classList.toggle('longe', !e.isIntersecting)).observe(ronda);
+  if (!calmo) {
+    let W = 1, x = 0, v = 0, ult = 0, ped = 0, vista = false, dedo = null;
+    const auto = () => (innerWidth < 900 ? -34 : -46); // px por segundo
+    const mede = () => { W = ul.offsetWidth || 1; while (fita.children.length * W < W + innerWidth) { const c = ul.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('img', c).forEach((i) => { i.alt = ''; }); fita.append(c); } };
+    const poe = () => { x = ((x % W) - W) % W; fita.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`; };
+    const passo = (t) => {
+      const s = Math.min(.05, (t - ult) / 1000); ult = t;
+      if (!dedo) { v += (auto() - v) * (1 - Math.exp(-s * 2.4)); x += v * s; poe(); }
+      ped = vista ? requestAnimationFrame(passo) : 0;
+    };
+    v = auto(); mede(); addEventListener('resize', mede);
+    new IntersectionObserver(([e]) => { vista = e.isIntersecting; if (vista && !ped) { ult = performance.now(); ped = requestAnimationFrame(passo); } }).observe(ronda);
+    jan.addEventListener('pointerdown', (e) => { if (e.button || !e.isPrimary) return; dedo = { id: e.pointerId, x: e.clientX, t: e.timeStamp }; v = 0; if (e.pointerType === 'mouse') jan.setPointerCapture(e.pointerId); jan.classList.add('puxa'); });
+    jan.addEventListener('pointermove', (e) => {
+      if (!dedo || e.pointerId !== dedo.id) return;
+      const dx = e.clientX - dedo.x, dt = Math.max(1, e.timeStamp - dedo.t); if (!dx) return;
+      x += dx; v = v * .4 + (dx / dt) * 600; dedo.x = e.clientX; dedo.t = e.timeStamp; poe();
+    });
+    const solta = (e) => { if (!dedo || e.pointerId !== dedo.id) return; v = e.type === 'pointerup' && e.timeStamp - dedo.t < 90 ? Math.max(-2600, Math.min(2600, v)) : 0; dedo = null; jan.classList.remove('puxa'); };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => jan.addEventListener(n, solta));
+    jan.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); x -= e.deltaX; v = 0; poe(); }, { passive: false });
+    jan.addEventListener('keydown', (e) => { const k = { ArrowLeft: 900, ArrowRight: -900 }[e.key]; if (k) { e.preventDefault(); v = k; } });
+  }
 }
 
 /* ---------- trilhos com setas ---------- */
@@ -172,30 +193,6 @@ D.addEventListener('click', (e) => {
   if (a.dataset.vid && window.HTMLDialogElement && !e.ctrlKey && !e.metaKey) { e.preventDefault(); agendar(a.dataset.vid, a.dataset.nome, a.href); }
   else if (a.dataset.ev) evento(a.dataset.ev, { origem: a.dataset.de || location.pathname });
 });
-
-/* ---------- monte seu atendimento ---------- */
-const cx = $('#monte-cx');
-if (cx) {
-  const S = cfg.servicos, wa = (t) => `https://wa.me/${cfg.whats}?text=${encodeURIComponent(t)}`;
-  const A = {
-    'Cabelo': ['Como você quer o corte?', [2941760, 'Corte completo'], [2941846, 'Corte com sobrancelha'], [3557882, 'Só as laterais', 'Para segurar o corte até a próxima visita'], [2941763, 'Só o pezinho', 'Nuca e costeletas'], [3353334, 'Finalizar os cachos']],
-    'Barba': ['Que cuidado a sua barba pede?', [2941761, 'Barboterapia', 'Toalha quente, navalha e massagem'], [3249712, 'Barba básica', 'Aparo e contorno'], [3443260, 'Cavanhaque'], [3443261, 'Bigode']],
-    'Cabelo e barba': ['E a barba, como fica?', [2941849, 'Com barboterapia', 'Toalha quente, navalha e massagem'], [3249708, 'Com barba básica', 'Aparo e contorno'], [3443412, 'Com cavanhaque'], [3443415, 'Com bigode']],
-    'Cor': ['Qual resultado você quer?', [2941855, 'Luzes com corte'], [2941796, 'Só as luzes'], [2941794, 'Platinado, cabelo curto'], [3583042, 'Platinado, cabelo longo'], [2941787, 'Pigmentação', 'Preenche falhas e contorno']],
-    'Alisar o fio': ['Qual tratamento?', [2941851, 'Alisamento com corte'], [3228216, 'Só o alisamento'], [3331376, 'Progressiva'], [3411564, 'Selagem, cabelo curto'], [3583053, 'Selagem, cabelo longo']],
-    'Pele e acabamento': ['O que falta para fechar o visual?', [3493969, 'Higienização facial com corte'], [2942492, 'Só a higienização facial'], [3228219, 'Hidratação do cabelo'], [3411556, 'Cera no nariz e na orelha'], [2941762, 'Sobrancelha']],
-  };
-  const barras = (n) => `<div class="trilha" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
-  const desenha = (h, foco = true) => { cx.innerHTML = `<div class="anima">${h}</div>`; if (foco) { const t = $('h3', cx); t.tabIndex = -1; t.focus({ preventScroll: true }); t.style.outline = 'none'; } };
-  const p1 = (foco) => { desenha(barras(1) + '<h3>O que vamos cuidar hoje?</h3><div class="ops">' + Object.keys(A).map((k) => `<button type="button" data-g="${k}">${k}</button>`).join('') + `<button type="button" data-duvida>Ainda não sei<small>Mande sua dúvida para a barbearia</small></button></div>`, foco); };
-  const p2 = (g) => { const [t, ...o] = A[g]; desenha(barras(2) + `<h3>${t}</h3><div class="ops">${o.map(([id, n, d]) => `<button type="button" data-id="${id}" data-g="${g}">${n}${d ? `<small>${d}</small>` : ''}</button>`).join('')}</div><button type="button" class="volta" data-p1>Voltar</button>`); };
-  const p3 = (id, g) => { const [n, pr, du, sep] = S[id]; const href = `${cfg.perfil}?do=open-widget&variantId=${id}#ba_s=website`;
-    desenha(barras(3) + `<h3>Seu atendimento</h3><p class="fim-n">${n}</p><p class="fim-d"><span>R$ ${pr}</span><span>${du}</span></p>${sep ? `<p>Separados, os dois sairiam por R$ ${sep}.</p>` : ''}<div class="acoes"><a class="bt" href="${href}" target="_blank" rel="noopener" data-vid="${id}" data-nome="${n}">Escolher dia e hora</a><a class="bt bt-v" style="color:#151515" target="_blank" rel="noopener" data-ev="whatsapp" href="${wa(`Olá! Montei meu atendimento pelo site: ${n}. Tenho uma dúvida antes de agendar.`)}">Tirar uma dúvida</a></div><button type="button" class="volta" data-g="${g}">Trocar a escolha</button>`); evento('montou_atendimento', { servico: n }); };
-  cx.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
-    if ('duvida' in b.dataset) { desenha('<h3>Conte o que você quer mudar</h3><p>Escreva para a barbearia com uma foto do corte que você gosta. Fica mais fácil indicar o serviço certo e o tempo de cadeira.</p><div class="acoes"><a class="bt" target="_blank" rel="noopener" data-ev="whatsapp" href="' + wa('Olá! Vim pelo site e quero ajuda para escolher o serviço. Posso mandar uma foto?') + '">Mandar foto no WhatsApp</a></div><button type="button" class="volta" data-p1>Voltar</button>'); return; }
-    if ('p1' in b.dataset) return p1(); if (b.dataset.id) return p3(b.dataset.id, b.dataset.g); if (b.dataset.g) p2(b.dataset.g); });
-  p1(false);
-}
 
 /* ---------- mapa: só quando chega perto ---------- */
 const perto = (e, f, m = '500px') => e && new IntersectionObserver((es, io) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); f(); } }, { rootMargin: m }).observe(e);
