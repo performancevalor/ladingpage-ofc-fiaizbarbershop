@@ -79,7 +79,7 @@ def horas():
 def mapa():
     return f'''<div class="onde"><div class="mapa" data-mapa="{e(d.MAPA)}"><div class="mapa-cartao"><img src="/MIDIA/logo-136.webp" width="136" height="136" alt="" loading="lazy"><div><b>{d.NOME}</b><span>{d.RUA}, {d.BAIRRO}</span><span>{d.GOOGLE_NOTA} no Google, {d.GOOGLE_QTD} avaliações</span></div></div></div>
 <div class="ficha"><h3>{d.RUA}</h3><address>{d.BAIRRO}, {d.CIDADE}/SP, {d.CEP}<br>{d.REFERENCIA[0].upper() + d.REFERENCIA[1:]}</address><p class="agora" data-estado></p>{horas()}
-<div class="acoes ir"><a class="bt" href="{e(d.ROTA_GOOGLE)}" target="_blank" rel="noopener" data-ev="rota">Rota no Google Maps</a><a class="bt bt-v" href="{e(d.UBER)}" target="_blank" rel="noopener" data-ev="uber">Ir de Uber</a><a class="bt bt-v" href="{e(d.APP_99)}" target="_blank" rel="noopener" data-ev="app99" data-99="{d.RUA}, {d.BAIRRO}, {d.CIDADE}">Ir de 99</a></div><p class="aviso" role="status" data-aviso-99></p></div></div>'''
+<div class="acoes ir"><a class="bt" href="{e(d.ROTA_GOOGLE)}" target="_blank" rel="noopener" data-ev="rota">Rota no Google Maps</a><a class="bt bt-v" href="{e(d.UBER)}" target="_blank" rel="noopener" data-ev="uber" data-android="{e(d.UBER_ANDROID)}">Ir de Uber</a><a class="bt bt-v" href="{e(d.APP_99)}" target="_blank" rel="noopener" data-ev="app99" data-ios="{e(d.APP_99_IOS)}" data-android="{e(d.APP_99_ANDROID)}">Ir de 99</a></div></div></div>'''
 
 
 NAV = [("/#digao", "O Digão"), ("/historia", "História"), ("/#trabalhos", "Trabalhos"), ("/servicos", "Serviços"), ("/blog", "Cuidados"), ("/#localizacao", "Como chegar")]
