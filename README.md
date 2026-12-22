@@ -32,3 +32,17 @@ Os botões abrem o widget do Booksy dentro do site, já no serviço escolhido. S
 
 ## Medição
 O Google Tag Manager carrega depois da primeira interação (ou 5 segundos) e não roda no localhost. Eventos: `agendar_click`, `agendar_servico`, `montou_atendimento`, `whatsapp`, `rota`, `uber`, `app99`, `google_perfil`, `google_avaliar`.
+
+## Ordem da página inicial
+
+Uma história só; manter ao acrescentar seções (`FONTE/gerar.py`, comentários numerados):
+
+1. Conheça a Fiaiz (fotos e números)
+2. Quem é o Digão
+3. Trabalhos
+4. Por que confiar
+5. Avaliações
+6. Porta, fachadas e antes e depois
+7. Agenda, serviços, preços e dúvidas
+8. Cuidados (blog)
+9. Bairro, endereço e chamada final
