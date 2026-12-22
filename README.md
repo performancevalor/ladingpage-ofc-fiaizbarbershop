@@ -46,3 +46,6 @@ Uma história só; manter ao acrescentar seções (`FONTE/gerar.py`, comentário
 7. Agenda, serviços, preços e dúvidas
 8. Cuidados (blog)
 9. Bairro, endereço e chamada final
+
+## Publicação
+A versão principal (`main`) publica no domínio pela Vercel. Commits deste repositório vão sem linha de coautor. Depois de cada envio, conferir na Vercel se a publicação terminou.
