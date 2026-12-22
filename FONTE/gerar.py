@@ -3,7 +3,7 @@ import json, re, hashlib, html
 from datetime import date
 from pathlib import Path
 import dados as d
-from conteudo import FASES, COMPARA, GALERIA, DIFERENCIAIS, FAQ, PAGINAS, ETAPAS
+from conteudo import RONDA, FASES, COMPARA, GALERIA, DIFERENCIAIS, FAQ, PAGINAS, ETAPAS
 from artigos import ARTIGOS
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -143,6 +143,11 @@ tempo = lambda a: max(2, round(len(re.sub("<.*?>", " ", a["corpo"]).split()) / 1
 art = lambda s: next(a for a in ARTIGOS if a["slug"] == s)
 fecho = f'''<section class="fecho" data-sem-barra><picture><source media="(max-width:700px)" srcset="/MIDIA/rua-v-{T["rua-v"][0][0]}.webp"><img src="/MIDIA/rua-h-{T["rua-h"][-1][0]}.webp" width="{T["rua-h"][-1][0]}" height="{T["rua-h"][-1][1]}" alt="Fachada da Fiaiz Barbershop na Avenida do Contorno" loading="lazy" decoding="async"></picture><div class="dentro r"><h2>A próxima cadeira pode ser a sua</h2><p class="lead" style="color:#e6e6e6">Escolha o serviço, o dia e a hora. O preço aparece antes de confirmar.</p><div class="acoes">{bt(None, de="fecho")}{zap("Falar no WhatsApp")}</div></div></section>'''
 
+def ronda(copia=False):
+    larg = lambda n: "(min-width:900px) 620px, 440px" if n == "v1" else "(min-width:900px) 340px, 240px"
+    return f'<ul{" aria-hidden=true" if copia else ""}>' + "".join(f'<li{" class=larga" if n == "v1" else ""}>{img(n, "" if copia else a, larg(n)).replace(" src=", " data-src=").replace(" srcset=", " data-srcset=")}</li>' for n, a in RONDA) + "</ul>"
+
+
 video = lambda n, extra="": f'<video data-src="/MIDIA/{n}.mp4" poster="/MIDIA/{n}-poster.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" {extra}></video>'
 
 # ---------------------------------------------------------------- início
@@ -160,6 +165,8 @@ inicio = f'''
 <div class="notas"><a href="{e(d.GOOGLE_PERFIL)}" target="_blank" rel="noopener">{EST}{d.GOOGLE_NOTA} no Google, {d.GOOGLE_QTD} avaliações</a><a href="{e(d.BOOKSY)}" target="_blank" rel="noopener">{d.BOOKSY_NOTA} no Booksy, {d.BOOKSY_QTD} avaliações</a></div></div></section>
 <div class="faixa" aria-hidden="true"></div>
 
+<section class="ronda" aria-label="Fotos da barbearia"><div class="dentro ronda-topo"><h2>Por fora e por dentro</h2><button class="ronda-bt" type="button" aria-label="Pausar as fotos"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8 5v14M16 5v14"/><path class="to" d="M8 5l11 7-11 7z"/></svg></button></div><div class="ronda-janela"><div class="ronda-fita">{ronda()}{ronda(True)}</div></div></section>
+
 <section class="sec cal" id="diferenciais"><div class="dentro"><dl class="numeros r">{"".join(f"<div><dt>{t}</dt><dd>{n}</dd></div>" for n, t in NUMEROS)}</dl>
 <div class="cab r"><h2>Por que quem vem uma vez volta</h2></div><div class="dif">{"".join(f'<article class="r"><figure>{img(n, a, "(min-width:1000px) 280px, 44vw")}</figure><h3>{t}</h3><p>{x}</p></article>' for n, a, t, x in DIFERENCIAIS)}</div></div></section>
 
@@ -176,9 +183,9 @@ inicio = f'''
 <section class="sec monte" id="agendar" data-sem-barra><div class="dentro"><div class="cab r"><h2>Monte seu atendimento</h2><p class="lead">Dois toques e você sabe o preço, o tempo e já cai na agenda certa.</p></div><div class="monte-cx" id="monte-cx" aria-live="polite"><noscript><p>{bt()}</p></noscript></div></div></section>
 
 <section class="sec graf" id="historia"><div class="dentro"><div class="cab r"><h2>Antes e depois da barbearia</h2><p class="lead">De {d.DESDE} a {d.ANO}, o endereço é o mesmo. O resto mudou.</p></div>{antes_depois()}<div class="passagem r">{passagem}</div><p style="margin-top:30px"><a class="liga" href="/historia">Conhecer a história completa</a></p></div></section>
-<section class="sobe" aria-label="A porta da barbearia"><div class="sobe-palco"><div class="sobe-txt"><div class="t1"><h2>Esta foi a porta por anos</h2><p>A caveira pintada no aço avisava o bairro: aqui tem barbeiro.</p></div><div class="t2"><h2>A porta mudou e a mão é a mesma</h2><p>Hoje o corte acontece atrás do vidro, com a mesma atenção.</p></div></div><div class="predio">{img("porta-foto", "Antiga porta de aço da barbearia, com uma caveira de barbeiro grafitada", "(min-width:900px) 60vh, 100vw")}<div class="vao">{video("porta")}<div class="chapa">{img("porta-foto", "", "(min-width:900px) 60vh, 120vw")}</div></div></div></div></section>
-
-<section class="bairro">{video("bairro")}<div class="dentro r"><h2>O bairro já sabe o caminho</h2><p class="lead" style="color:#e2e2e2">Nas avaliações, tem cliente contando que já vem há anos. Se você mora no Jardim Normandia, no Nova Cidade ou em qualquer canto dos Pimentas, está perto.</p><p><a class="liga" style="margin-top:14px" href="/barbearia-nos-pimentas">Barbearia nos Pimentas: como escolher</a></p></div></section>
+<section class="sobe" aria-label="As fachadas da barbearia"><div class="sobe-palco"><div class="sobe-txt"><div class="t1"><h2>Esta foi a porta por anos</h2><p>A caveira pintada no aço avisava o bairro: aqui tem barbeiro.</p></div><div class="t2"><h2>A fachada mudou e a mão é a mesma</h2><p>Da garagem de 2017 à vitrine de hoje.</p></div></div><div class="predio">{img("porta-foto", "Antiga porta de aço da barbearia, com uma caveira de barbeiro grafitada", "(min-width:900px) 60vh, 100vw")}<div class="janela">{video("porta")}</div><div class="vao"><div class="chapa">{img("porta-foto", "", "(min-width:900px) 60vh, 120vw")}</div></div></div></div></section>
+<div class="faixa" aria-hidden="true"></div>
+<section class="sec cal bairro"><div class="dentro bairro-g"><div class="r"><h2>O bairro já sabe o caminho</h2><p class="lead">Nas avaliações, tem cliente contando que já vem há anos. Se você mora no Jardim Normandia, no Nova Cidade ou em qualquer canto dos Pimentas, está perto.</p><p><a class="liga" style="margin-top:14px" href="/barbearia-nos-pimentas">Barbearia nos Pimentas: como escolher</a></p></div><div class="bairro-v r">{video("bairro")}</div></div></section>
 <section class="sec" id="localizacao"><div class="dentro"><div class="cab r"><h2>Como chegar</h2></div>{mapa()}</div></section>
 
 <section class="sec cal"><div class="dentro"><div class="cab r"><h2>Antes de marcar</h2></div>{faq(FAQ)}</div></section>

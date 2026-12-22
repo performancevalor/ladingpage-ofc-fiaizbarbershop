@@ -106,3 +106,16 @@ ETAPAS = {
     "hidratacao-e-cachos": ([("Lavagem", "O fio precisa estar limpo para absorver."), ("Máscara", "Aplicada no comprimento, com alguns minutos de pausa."), ("Enxágue", "Água morna, para não ressecar de novo."), ("Finalização", "Creme no cabelo úmido e cachos separados com os dedos.")],
         ["Troque a toalha felpuda por uma camiseta de algodão para secar.", "Não penteie o cacho seco.", "Repita a hidratação a cada uma ou duas semanas."]),
 }
+
+
+# fotos reais que passam abaixo da capa (nome da mídia, texto alternativo)
+RONDA = [
+    ("v1", "Fachada preta da Fiaiz Barbershop vista da rua"),
+    ("v2", "Corredor da barbearia com as cadeiras de couro preto"),
+    ("v3", "Letra F iluminada na parede de madeira"),
+    ("v4", "Vitrine com a faixa de barbeiro e o salão ao fundo"),
+    ("v5", "Salão com teto iluminado, espelhos e bancadas"),
+    ("v6", "Canto do café e da água"),
+    ("v7", "Bancada com as ferramentas de trabalho"),
+    ("v8", "Placa e toldo da entrada"),
+]

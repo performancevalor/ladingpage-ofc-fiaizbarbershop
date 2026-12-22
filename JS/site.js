@@ -64,11 +64,29 @@ if (!calmo && !poupa) $$('video[data-src]').forEach((v) => tocar.observe(v));
 /* ---------- a porta que sobe ---------- */
 const sobe = $('.sobe');
 if (sobe && !calmo) {
-  const chapa = $('.chapa', sobe); let na = false, ped = 0;
-  const q = () => { ped = 0; const r = sobe.getBoundingClientRect(), k = Math.max(0, Math.min(1, (-r.top / (r.height - innerHeight) - .14) / .62)); chapa.style.setProperty('--s', (k * k * (3 - 2 * k)).toFixed(4)); sobe.classList.toggle('abriu', k > .42); };
+  // primeiro a porta sobe, depois a janela cresce até mostrar a fachada inteira
+  const chapa = $('.chapa', sobe), janela = $('.janela', sobe), filme = $('video', janela); let na = false, ped = 0;
+  const suave = (k) => { k = Math.max(0, Math.min(1, k)); return (k * k * (3 - 2 * k)).toFixed(4); };
+  const q = () => {
+    ped = 0; const r = sobe.getBoundingClientRect(), k = -r.top / (r.height - innerHeight), abriu = k > .3;
+    chapa.style.setProperty('--s', suave((k - .08) / .36)); janela.style.setProperty('--e', suave((k - .42) / .24));
+    if (abriu && !sobe.classList.contains('abriu') && filme.readyState) filme.currentTime = 0;
+    sobe.classList.toggle('abriu', abriu);
+  };
   new IntersectionObserver(([e]) => { na = e.isIntersecting; }).observe(sobe);
   addEventListener('scroll', () => { if (na && !ped) ped = requestAnimationFrame(q); }, { passive: true }); q();
 } else sobe?.classList.add('abriu');
+
+/* ---------- fotos passando abaixo da capa ---------- */
+const ronda = $('.ronda');
+if (ronda) {
+  const b = $('.ronda-bt', ronda);
+  b.onclick = () => b.setAttribute('aria-label', ronda.classList.toggle('parada') ? 'Continuar as fotos' : 'Pausar as fotos');
+  // as fotos só baixam depois da capa pronta
+  const baixa = () => $$('img', ronda).forEach((i) => { i.srcset = i.dataset.srcset; i.src = i.dataset.src; });
+  D.readyState === 'complete' ? baixa() : addEventListener('load', baixa, { once: true });
+  new IntersectionObserver(([e]) => ronda.classList.toggle('longe', !e.isIntersecting)).observe(ronda);
+}
 
 /* ---------- trilhos com setas ---------- */
 $$('[data-setas]').forEach((s) => {
